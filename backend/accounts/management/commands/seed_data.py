@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from accounts.models import Domain, User
 from tasks.models import Project, Task, UserTask
-
+import os
 
 class Command(BaseCommand):
     help = "Seed initial admin, domains, users, project, and tasks."
@@ -21,7 +21,7 @@ class Command(BaseCommand):
             },
         )
         if created:
-            admin.set_password("Admin@12345")
+            admin.set_password(os.getenv("SEED_ADMIN_PASSWORD", "Admin@12345"))
             admin.save()
             self.stdout.write(self.style.SUCCESS("Created admin: admin@taskboard.local / Admin@12345"))
         else:
@@ -58,7 +58,7 @@ class Command(BaseCommand):
                 },
             )
             if u_created:
-                u.set_password("User@12345")
+                u.set_password(os.getenv("SEED_USER_PASSWORD", "User@12345"))
                 u.save()
                 self.stdout.write(self.style.SUCCESS(f"Created user: {email} / User@12345"))
 
