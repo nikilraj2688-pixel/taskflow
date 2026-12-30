@@ -23,7 +23,7 @@ class Command(BaseCommand):
         if created:
             admin.set_password(os.getenv("SEED_ADMIN_PASSWORD", "Admin@12345"))
             admin.save()
-            self.stdout.write(self.style.SUCCESS("Created admin: admin@taskboard.local / Admin@12345"))
+            self.stdout.write(self.style.SUCCESS("Created admin: admin@taskboard.local"))
         else:
             self.stdout.write("Admin already exists.")
 
@@ -60,7 +60,7 @@ class Command(BaseCommand):
             if u_created:
                 u.set_password(os.getenv("SEED_USER_PASSWORD", "User@12345"))
                 u.save()
-                self.stdout.write(self.style.SUCCESS(f"Created user: {email} / User@12345"))
+                self.stdout.write(self.style.SUCCESS(f"Created user: {email}"))
 
         # 4. Project & Tasks (all difficulties: Easy, Medium, Hard)
         project, _ = Project.objects.get_or_create(
